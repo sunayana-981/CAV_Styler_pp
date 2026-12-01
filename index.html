@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="CAV Styler++: Locating Interpretable Control in Photorealistic Style Transfer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAV Styler++</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/block_diag.jpg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">CAV Styler++: Locating Interpretable Control in Photorealistic Style Transfer</h1>
+          <h2 class="title is-3 publication-venue">NeurIPS 2026 Workshop</h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://www.linkedin.com/in/sunayana-samavedam-770618160/">Sunayana Samavedam</a>,</span>
+            <span class="author-block">
+              <a href="https://sophont01.github.io/">Saurabh Saini</a>,</span>
+            <span class="author-block">
+              <a href="https://faculty.iiit.ac.in/~pjn/">P J Narayanan</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">CVIT, KCIS, IIIT Hyderabad</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://sunayana-981.github.io/CAV_Styler/" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-link"></i></span>
+                  <span>CAV Styler (ICVGIP 2025)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <img src="./static/images/teaser.png" alt="One learned day to night direction applied to five content images at two control settings" style="display:block; margin: 0 auto; width: 100%; height: auto;">
+      <p class="has-text-centered">One learned day&harr;night concept direction, applied unchanged to five content images at two control settings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Building on CAV Styler's interpretable concept directions, we extend this mechanism to photorealistic stylization and show that <b>where a concept is injected determines whether it controls the output</b>. In WCT2, the deepest stage produces no measurable response in our diagnostic. A lightweight sensitivity test identifies a shallow stage with 36&times; the response of the next encoder level. There, a day&harr;night CAV learned from extreme grades of 15 images correctly orders three held-out intermediate grades and transfers across 12 content images without relearning the direction. Learning takes under a minute. We characterize the content-dependent range and directional asymmetry, establishing a working extension beyond artistic stylization and an empirical procedure for locating effective concept control.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="title is-2 has-text-centered">How does it work?</h2>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <img src="./static/images/block_diag.jpg" alt="Architecture: a linear SVM learns a CAV direction from flattened WCT2 transform matrices; at inference the user-scaled CAV is added to the transform before decoding" style="display:block; margin: 0 auto; width: 70%; height: auto;">
+      <p>At the selected stage, WCT2 forms a transformation matrix <i>T</i> from content-whitening and style-colouring components. A linear SVM separates flattened matrices of low- and high-concept examples, and its unit normal is the Concept Activation Vector (CAV). At inference the user sets strength and polarity with one scalar &alpha;:</p>
+      <p class="has-text-centered"><b><i>T</i><sub>new</sub> = <i>T</i><sub>orig</sub> + &alpha; &middot; CAV</b></p>
+    </div>
+  </div>
+</section>
+
+<h2 class="title is-2 has-text-centered">Where can a concept steer WCT2?</h2>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <p>We add a random unit-norm matrix to the transform at one stage at a time and record the mean absolute pixel change in the output. Encoder 1 has 36&times; the response of encoder 2, and the deepest stages are unresponsive.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead>
+            <tr><th>Stage</th><th>Enc. 1</th><th>Enc. 2</th><th>Enc. 3</th><th>Enc. 4</th><th>pool1</th><th>pool2</th><th>pool3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mean |&Delta;|</td><td><b>0.1416</b></td><td>0.0039</td><td>0.0000</td><td>0.0000</td><td>0.0285</td><td>0.0024</td><td>0.0000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The same 15 images are graded at five exposure levels, from day (0) to night (4). Only the two extremes train the CAV, yet its decision score orders the three held-out grades correctly.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead>
+            <tr><th>Exposure grade</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mean decision score</td><td>1.16</td><td>0.44</td><td>&minus;0.22</td><td>&minus;0.75</td><td>&minus;1.15</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="title is-2 has-text-centered">Comparison with direct pixel grading</h2>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <img src="./static/images/comparison.png" alt="Rows compare the content image, pixel-space grading and CAV-controlled WCT2 output" style="display:block; margin: 0 auto; width: 60%; height: auto;">
+      <p class="has-text-centered">Left to right: content image, pixel-space grading, CAV control. The CAV edits a feature transformation rather than pixels, so the sky deepens while the foreground warms.</p>
+      <p>Mean SSIM against the content image, over five images, across each image's stable control range:</p>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead>
+            <tr><th>Normalized strength</th><th>0%</th><th>25%</th><th>50%</th><th>75%</th><th>100%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mean SSIM</td><td>0.440</td><td>0.441</td><td>0.413</td><td>0.393</td><td>0.376</td></tr>
+            <tr><td>Std. dev.</td><td>0.084</td><td>0.061</td><td>0.058</td><td>0.056</td><td>0.054</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="title is-2 has-text-centered">Limitations</h2>
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="content">
+      <ul>
+        <li>Usable strength depends on content: over 12 images the clean ceiling ranges from &alpha; = 0.5 to &alpha; = 3.</li>
+        <li>Day-ward control stays usable to &alpha; = 5, while night-ward control shows edge-glow artifacts beyond about &alpha; = &minus;0.5. Nine pipeline changes did not remove this asymmetry.</li>
+        <li>The evaluation covers one photorealistic backbone and one illumination concept.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+              href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>. It is borrowing this <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
